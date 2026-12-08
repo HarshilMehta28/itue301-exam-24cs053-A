@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>24cs053_SetA_Report — SwiftParcel Courier Booking &amp; Tracking System</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm;
+    }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      font-size: 10.5pt;
+      margin: 0;
+    }
+    .cover {
+      border: 2px solid #0f2544;
+      border-top: 10px solid #0f2544;
+      border-radius: 8px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      background: #f8fafc;
+    }
+    .cover h1 {
+      color: #0f2544;
+      margin: 0 0 6px 0;
+      font-size: 20pt;
+      border: none;
+    }
+    .cover .subtitle {
+      color: #f97316;
+      font-weight: 700;
+      font-size: 13pt;
+      margin-bottom: 16px;
+    }
+    .meta-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .meta-grid td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      background: #ffffff;
+    }
+    .meta-grid td.label {
+      font-weight: 700;
+      color: #0f2544;
+      width: 32%;
+      background: #eef2f7;
+    }
+    h2 {
+      color: #0f2544;
+      border-bottom: 2px solid #f97316;
+      padding-bottom: 4px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-size: 13.5pt;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #1a3a66;
+      font-size: 11pt;
+      margin: 12px 0 6px 0;
+      page-break-after: avoid;
+    }
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    table.data th, table.data td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.data th {
+      background-color: #0f2544;
+      color: #ffffff;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 8.5pt;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+    .figure {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 10px 0 14px 0;
+      background: #ffffff;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .figure img {
+      max-width: 100%;
+      max-height: 330px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    .caption {
+      margin-top: 6px;
+      font-size: 9pt;
+      color: #475569;
+      font-weight: 600;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    ul {
+      margin: 6px 0 10px 18px;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 9pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <h1>CHARUSAT — ITUE301 Advanced Web Development Frameworks</h1>
+    <div class="subtitle">Open-Book Practical Examination Report — SwiftParcel Courier Booking &amp; Tracking System</div>
+    <table class="meta-grid">
+      <tr><td class="label">Student Roll Number</td><td>24cs053</td></tr>
+      <tr><td class="label">Batch / Set</td><td>Batch A | Set A</td></tr>
+      <tr><td class="label">Semester</td><td>Semester 5</td></tr>
+      <tr><td class="label">Technology Stack</td><td>React.js (Vite), React Router DOM, Context API, Node.js, Express.js, MongoDB Atlas (Mongoose), JWT, bcrypt, node-cache, EventEmitter</td></tr>
+      <tr><td class="label">GitHub Repository</td><td>https://github.com/HarshilMehta28/itue301-exam-24cs053-A</td></tr>
+      <tr><td class="label">Branch</td><td>main</td></tr>
+    </table>
+  </div>
+
+  <h2>Task 1 — React Component Architecture, Routing &amp; State</h2>
+  <ul>
+    <li>Implemented presentational <code>ParcelCard</code> accepting exact props (<code>trackingId</code>, <code>destinationCity</code>, <code>weightKg</code>, <code>serviceType</code>, <code>status</code>, <code>charge</code>, <code>onCancel</code>), colour-mapped status pill badges, conditional <code>EXPRESS</code> tag, and conditional <code>Cancel</code> button for <code>booked</code> parcels.</li>
+    <li>Configured React Router routes: <code>/</code> (<code>LoginPage</code>), <code>/book</code> (<code>BookParcelPage</code>), <code>/my-parcels</code> (<code>MyParcelsPage</code>), and <code>/agent</code> (<code>AgentPanel</code>, agent-only).</li>
+    <li>Implemented global <code>AuthContext</code> with <code>localStorage</code> persistence, role-based redirects, and live derived charge calculation during render (<code>50 + 20 * weightKg</code>, <code>* 1.5</code> for express).</li>
+  </ul>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20153351.png" alt="LoginPage" />
+    <div class="caption">Figure 1.1: LoginPage with Navy Blue &amp; Orange SwiftParcel theme and Customer Register toggle.</div>
+  </div>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20153418.png" alt="BookParcelPage" />
+    <div class="caption">Figure 1.2: BookParcelPage with controlled inputs and live derived charge estimate (₹70 for 1 kg standard).</div>
+  </div>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20153411.png" alt="MyParcelsPage" />
+    <div class="caption">Figure 1.3: MyParcelsPage displaying ParcelCards, coloured status badges, EXPRESS tags, Cancel button on booked parcel, and client-side status filter dropdown.</div>
+  </div>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20153333.png" alt="AgentPanel" />
+    <div class="caption">Figure 1.4: Agent Operations Panel with parcel selector dropdown and Hub Operational Status toggles.</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>Task 2 — API Consumption, Lazy Loading &amp; Measured Performance</h2>
+  <p>Configured <code>VITE_API_URL=http://localhost:5000/api/v1</code> in <code>frontend/.env</code>. <code>MyParcelsPage</code> fetches <code>GET /api/v1/parcels/my</code> via <code>useEffect</code>, handles HTTP <code>401</code> auto-logout, filters parcels client-side via <code>.filter()</code>, and updates cancelled parcel state in-place without re-fetching.</p>
+  <p><code>AgentPanel</code> was initially imported statically (baseline build), then converted to <code>React.lazy(() =&gt; import("./pages/AgentPanel"))</code> with <code>&lt;Suspense fallback="Loading agent tools…"&gt;</code>.</p>
+
+  <table class="data">
+    <tr>
+      <th>Metric</th>
+      <th>Before Lazy Loading</th>
+      <th>After Lazy Loading</th>
+    </tr>
+    <tr>
+      <td>Main JS Bundle File</td>
+      <td><code>dist/assets/index-D4LoJd3o.js</code></td>
+      <td><code>dist/assets/index-C4U49Usv.js</code></td>
+    </tr>
+    <tr>
+      <td>Main JS Bundle Size</td>
+      <td>177.89 kB (gzip: 57.43 kB)</td>
+      <td>176.67 kB (gzip: 57.47 kB)</td>
+    </tr>
+    <tr>
+      <td>Separate AgentPanel Chunk</td>
+      <td>N/A (bundled in main)</td>
+      <td><code>dist/assets/AgentPanel-C6JpR1Xv.js</code> — 3.11 kB (gzip: 1.29 kB)</td>
+    </tr>
+  </table>
+
+  <h3>Production Build Evidence (<code>vite build</code>)</h3>
+  <pre>Before Lazy Loading (evidence/build-before-lazy.txt):
+dist/index.html                   0.43 kB │ gzip:  0.30 kB
+dist/assets/index-Iyc3T-lI.css    4.46 kB │ gzip:  1.43 kB
+dist/assets/index-D4LoJd3o.js   177.89 kB │ gzip: 57.43 kB
+
+After Lazy Loading (evidence/build-after-lazy.txt):
+dist/index.html                       0.43 kB │ gzip:  0.29 kB
+dist/assets/index-Iyc3T-lI.css        4.46 kB │ gzip:  1.43 kB
+dist/assets/AgentPanel-C6JpR1Xv.js    3.11 kB │ gzip:  1.29 kB
+dist/assets/index-C4U49Usv.js       176.67 kB │ gzip: 57.47 kB</pre>
+
+  <h2>Task 3 — Express REST API, Middleware Pipeline &amp; JWT Auth</h2>
+  <p>Implemented all 8 REST endpoints using CommonJS modules, <code>bcrypt</code> password hashing (10 rounds), 1-hour JWT tokens, and middleware registered in order: <code>requestLogger</code> &rarr; <code>cors</code> &rarr; <code>express.json()</code> &rarr; API routes &rarr; <code>notFound</code> &rarr; <code>errorHandler</code>.</p>
+  <p><strong>Richardson Maturity Model Level 2:</strong> This API reaches Level 2 because it uses resource-based URIs (<code>/api/v1/parcels</code>, <code>/api/v1/hubs</code>), standard HTTP methods (<code>GET</code>, <code>POST</code>, <code>PATCH</code>), and meaningful HTTP status codes (<code>200</code>, <code>201</code>, <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>409</code>, <code>500</code>) without implementing HATEOAS.</p>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20152216.png" alt="Postman Login 200" />
+    <div class="caption">Figure 3.1: Postman POST /api/v1/auth/login returning HTTP 200 OK with JWT token.</div>
+  </div>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20152913.png" alt="Postman 401" />
+    <div class="caption">Figure 3.2: Postman GET /api/v1/parcels/my without token returning HTTP 401 Unauthorized.</div>
+  </div>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20152941.png" alt="Postman 400" />
+    <div class="caption">Figure 3.3: Postman POST /api/v1/parcels returning HTTP 400 Bad Request when origin hub is non-operational.</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>Task 4 — MongoDB, Mongoose Schema Design &amp; Business Rules</h2>
+  <ul>
+    <li>Configured <code>Customer</code>, <code>Hub</code>, and <code>Parcel</code> schemas with explicit collection names, <code>{ timestamps: true }</code>, regex validation (<code>pincode: /^\d{6}$/</code>), and compound index <code>{ customerId: 1, createdAt: -1 }</code>.</li>
+    <li>Server-side charge calculation ignores client-supplied <code>charge</code> and <code>status</code> (2 kg express = <code>(50 + 40) &times; 1.5 = ₹135</code>).</li>
+    <li>Implemented atomic conditional <code>findOneAndUpdate</code> for parcel cancellation (<code>status === "booked"</code>, owner-only) and agent forward status transitions (<code>booked &rarr; in-transit &rarr; out-for-delivery &rarr; delivered</code>).</li>
+    <li>Seeded 3 hubs (Ahmedabad Hub, Anand Hub, Vadodara Hub), 4 accounts (<code>customer</code>, <code>customer2</code>, <code>agent</code>, <code>admin</code>), and 4 sample parcels in MongoDB Atlas via idempotent <code>backend/seed.js</code>.</li>
+  </ul>
+
+  <h3>Live Automated API Verification Results (22/22 Cases Passed)</h3>
+  <pre>PASS [1, 21]: Register 201 &amp; role forced to customer
+PASS [2]: Duplicate email 409
+PASS [3]: Customer, Customer2, Agent login 200 &amp; JWT generated
+PASS [4]: Invalid login 401
+PASS [5]: Protected endpoint without token 401
+PASS [6]: Customer accessing agent endpoint 403
+PASS [7, 8]: Hub cache MISS/HIT &amp; invalidation + restore
+PASS [9, 10, 22]: Book 2kg express -&gt; 201, charge=135, trackingId=SPMXEGI676EE03
+PASS [11]: Invalid weight 400 | PASS [12]: Non-operational hub 400
+PASS [13]: Customer parcel listing 200 with populated hub
+PASS [14]: Cancel 200 | PASS [15]: Other customer cancel 403 | PASS [16]: In-transit cancel 400
+PASS [17]: Forward transition 200 | PASS [18]: Skipped transition 400 | PASS [19]: Unknown route 404</pre>
+
+  <h2>Task 5 — Caching, Event-Driven Async Processing &amp; Scaling Analysis</h2>
+  <p>Implemented <code>node-cache</code> with 60s TTL and key <code>"hubs:all"</code> on <code>GET /api/v1/hubs</code>, setting <code>X-Cache: MISS</code> or <code>X-Cache: HIT</code>, and invalidating via <code>cache.del("hubs:all")</code> on <code>PATCH /api/v1/hubs/:id</code>.</p>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20152533.png" alt="Postman Hubs 200" />
+    <div class="caption">Figure 5.1: Postman GET /api/v1/hubs returning HTTP 200 OK with hub list.</div>
+  </div>
+
+  <div class="figure">
+    <img src="file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/screenshots/Screenshot%202026-12-08%20152619.png" alt="Postman X-Cache MISS" />
+    <div class="caption">Figure 5.2: Postman Response Headers showing X-Cache: MISS on cold/invalidated cache.</div>
+  </div>
+
+  <h3>Automated Terminal Cache Timing Measurements (<code>fetch</code> against <code>GET /api/v1/hubs</code>)</h3>
+  <table class="data">
+    <tr><th>Attempt</th><th>MISS (ms)</th><th>HIT (ms)</th></tr>
+    <tr><td>1</td><td>151.87</td><td>17.89</td></tr>
+    <tr><td>2</td><td>61.56</td><td>6.44</td></tr>
+    <tr><td>3</td><td>74.13</td><td>3.71</td></tr>
+    <tr><td><strong>Average</strong></td><td><strong>95.85</strong></td><td><strong>9.35</strong></td></tr>
+  </table>
+  <p><strong>Interpretation:</strong> Serving hub data from in-memory <code>node-cache</code> (average 9.35 ms) was ~10&times; faster than querying MongoDB Atlas on a cache miss (average 95.85 ms).</p>
+
+  <h3>Event-Driven Non-Blocking Notification Console Evidence</h3>
+  <pre>[NOTIFY] start | 2026-12-08T08:47:55.497Z | trackingId=SPMXEGI676EE03 | to=customer@swiftparcel.local
+[POST] [/api/v1/parcels] [201] [188 ms]
+[NOTIFY] done | 2026-12-08T08:47:57.510Z | trackingId=SPMXEGI676EE03 | destination=Surat</pre>
+
+  <h3>Horizontal Scaling Analysis</h3>
+  <p>When running three backend instances behind a load balancer, each instance has its own in-memory <code>node-cache</code> store, causing inconsistent hub data after updates; replacing <code>node-cache</code> with shared <strong>Redis</strong> resolves this. Similarly, in-process <code>EventEmitter</code> events are local to each process and can be lost on a crash; replacing <code>EventEmitter</code> with a durable message queue such as <strong>RabbitMQ</strong> or <strong>BullMQ (Redis)</strong> enables stateless, horizontally scalable API instances.</p>
+
+  <h2>Conclusion</h2>
+  <p>The SwiftParcel Courier Booking &amp; Tracking System was built, tested end-to-end against MongoDB Atlas, and pushed incrementally to GitHub (<code>https://github.com/HarshilMehta28/itue301-exam-24cs053-A</code>), satisfying all five ITUE301 practical examination tasks.</p>
+
+</body>
+</html>
