@@ -76,6 +76,23 @@ router.post(
   }
 );
 
+// GET /api/v1/parcels (Agent only - list all parcels for agent operations)
+router.get("/", authGuard, authorize("agent"), async (req, res, next) => {
+  try {
+    const parcels = await Parcel.find()
+      .sort({ createdAt: -1 })
+      .populate("originHubId", "name city")
+      .populate("customerId", "name email");
+
+    return res.status(200).json({
+      success: true,
+      data: parcels,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // GET /api/v1/parcels/my (Customer only)
 router.get("/my", authGuard, authorize("customer"), async (req, res, next) => {
   try {

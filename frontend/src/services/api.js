@@ -47,6 +47,9 @@ export const bookParcel = (payload, token) =>
 export const fetchMyParcels = (token) =>
   request("/parcels/my", { method: "GET", token });
 
+export const fetchAllParcels = (token) =>
+  request("/parcels", { method: "GET", token });
+
 export const cancelParcel = (parcelId, token) =>
   request(`/parcels/${parcelId}/cancel`, { method: "PATCH", token });
 

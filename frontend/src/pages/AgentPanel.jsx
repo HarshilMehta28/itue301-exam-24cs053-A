@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
+  fetchAllParcels,
   fetchHubs,
   toggleHubOperational,
   updateParcelStatus,
@@ -13,11 +14,14 @@ const NEXT_STATUS_OPTIONS = [
   "delivered",
 ];
 
+const FLOW = ["booked", "in-transit", "out-for-delivery", "delivered"];
+
 const AgentPanel = () => {
   const { token, logout } = useAuth();
   const navigate = useNavigate();
 
   const [hubs, setHubs] = useState([]);
+  const [parcels, setParcels] = useState([]);
   const [parcelId, setParcelId] = useState("");
   const [nextStatus, setNextStatus] = useState("in-transit");
   const [message, setMessage] = useState("");
@@ -25,23 +29,41 @@ const AgentPanel = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const loadHubs = async () => {
+    const loadData = async () => {
       try {
-        const data = await fetchHubs();
-        setHubs(data);
-      } catch {
-        // Hub list is secondary on AgentPanel
+        const [hubList, parcelList] = await Promise.all([
+          fetchHubs(),
+          fetchAllParcels(token),
+        ]);
+        setHubs(hubList);
+        setParcels(parcelList);
+      } catch (err) {
+        if (err.status === 401) {
+          logout();
+          navigate("/", { replace: true });
+        }
       }
     };
-    loadHubs();
-  }, []);
+    loadData();
+  }, [token, logout, navigate]);
+
+  const handleSelectParcel = (selectedId) => {
+    setParcelId(selectedId);
+    const found = parcels.find((p) => p._id === selectedId);
+    if (found) {
+      const idx = FLOW.indexOf(found.status);
+      if (idx !== -1 && idx + 1 < FLOW.length) {
+        setNextStatus(FLOW[idx + 1]);
+      }
+    }
+  };
 
   const handleStatusUpdate = async (e) => {
     e.preventDefault();
     setMessage("");
     setError("");
     if (!parcelId.trim()) {
-      setError("Please enter a parcel ObjectId.");
+      setError("Please select a parcel.");
       return;
     }
 
@@ -52,10 +74,16 @@ const AgentPanel = () => {
         nextStatus,
         token
       );
+      setParcels((prev) =>
+        prev.map((p) => (p._id === updated._id ? { ...p, ...updated } : p))
+      );
       setMessage(
         `Parcel ${updated.trackingId} updated to "${updated.status}".`
       );
-      setParcelId("");
+      const idx = FLOW.indexOf(updated.status);
+      if (idx !== -1 && idx + 1 < FLOW.length) {
+        setNextStatus(FLOW[idx + 1]);
+      }
     } catch (err) {
       if (err.status === 401) {
         logout();
@@ -103,15 +131,20 @@ const AgentPanel = () => {
 
         <form onSubmit={handleStatusUpdate}>
           <div className="form-group">
-            <label htmlFor="parcelId">Parcel ID (MongoDB ObjectId)</label>
-            <input
-              id="parcelId"
-              type="text"
+            <label htmlFor="parcelSelect">Select Parcel</label>
+            <select
+              id="parcelSelect"
               className="form-control"
               value={parcelId}
-              onChange={(e) => setParcelId(e.target.value)}
-              placeholder="Paste parcel _id"
-            />
+              onChange={(e) => handleSelectParcel(e.target.value)}
+            >
+              <option value="">-- Select a Parcel --</option>
+              {parcels.map((p) => (
+                <option key={p._id} value={p._id}>
+                  {p.trackingId} — {p.destinationCity} ({p.status})
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="form-group">

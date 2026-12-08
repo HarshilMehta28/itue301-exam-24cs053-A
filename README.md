@@ -245,10 +245,10 @@ Measured using `npm run build` (`vite build`) in `frontend/`:
 
 | Metric | Before Lazy Loading | After Lazy Loading |
 |---|---|---|
-| Main JS Bundle File | `dist/assets/index-D4LoJd3o.js` | `dist/assets/index-4nNNmy2l.js` |
-| Main JS Bundle Size | `177.89 kB` (`gzip: 57.43 kB`) | `176.62 kB` (`gzip: 57.45 kB`) |
-| AgentPanel Chunk File | N/A (bundled in main) | `dist/assets/AgentPanel-B12kW8gN.js` |
-| AgentPanel Chunk Size | N/A | `2.61 kB` (`gzip: 1.13 kB`) |
+| Main JS Bundle File | `dist/assets/index-D4LoJd3o.js` | `dist/assets/index-C4U49Usv.js` |
+| Main JS Bundle Size | `177.89 kB` (`gzip: 57.43 kB`) | `176.67 kB` (`gzip: 57.47 kB`) |
+| AgentPanel Chunk File | N/A (bundled in main) | `dist/assets/AgentPanel-C6JpR1Xv.js` |
+| AgentPanel Chunk Size | N/A | `3.11 kB` (`gzip: 1.29 kB`) |
 
 Raw build logs are saved in [build-before-lazy.txt](file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/evidence/build-before-lazy.txt) and [build-after-lazy.txt](file:///c:/Users/harsh/OneDrive/Desktop/SwiftParcel/evidence/build-after-lazy.txt).
 
