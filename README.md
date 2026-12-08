@@ -268,7 +268,16 @@ Raw build logs are saved in [build-before-lazy.txt](file:///c:/Users/harsh/OneDr
 | 3 | Pending | Pending |
 | Average | Pending | Pending |
 
-**Interpretation:** Pending actual Postman measurements once MongoDB Atlas credentials are verified.
+### Automated Terminal Timing Measurements (`fetch` against `GET /api/v1/hubs`, not Postman)
+
+| Attempt | MISS (ms) | HIT (ms) |
+|---|---|---|
+| 1 | 151.87 | 17.89 |
+| 2 | 61.56 | 6.44 |
+| 3 | 74.13 | 3.71 |
+| Average | 95.85 | 9.35 |
+
+**Interpretation:** Serving hub data from in-memory `node-cache` (`X-Cache: HIT`, average `9.35 ms`) was roughly 10x faster than querying MongoDB Atlas on a cache miss (`X-Cache: MISS`, average `95.85 ms`).
 
 ## Event-Driven Asynchronous Processing (`EventEmitter`)
 

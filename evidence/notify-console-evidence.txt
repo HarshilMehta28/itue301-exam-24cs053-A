@@ -1,0 +1,15 @@
+[NOTIFY] start | 2026-12-08T08:47:55.497Z | trackingId=SPMXEGI676EE03 | to=customer@swiftparcel.local
+[POST] [/api/v1/parcels] [201] [188 ms]
+[POST] [/api/v1/parcels] [400] [2 ms]
+[POST] [/api/v1/parcels] [400] [45 ms]
+[GET] [/api/v1/parcels/my] [200] [110 ms]
+[PATCH] [/api/v1/parcels/6b17c43b9db55366d17e89b0/cancel] [403] [56 ms]
+[PATCH] [/api/v1/parcels/6b17c43b9db55366d17e89b0/cancel] [200] [153 ms]
+[NOTIFY] start | 2026-12-08T08:47:56.107Z | trackingId=SPMXEGI6OP4F21 | to=customer@swiftparcel.local
+[POST] [/api/v1/parcels] [201] [163 ms]
+[PATCH] [/api/v1/parcels/6b17c43b9db55366d17e89ba/status] [200] [108 ms]
+[PATCH] [/api/v1/parcels/6b17c43b9db55366d17e89ba/status] [400] [58 ms]
+[PATCH] [/api/v1/parcels/6b17c43b9db55366d17e89ba/cancel] [400] [64 ms]
+[GET] [/api/v1/unknown-endpoint-xyz] [404] [0 ms]
+[NOTIFY] done | 2026-12-08T08:47:57.510Z | trackingId=SPMXEGI676EE03 | destination=Surat
+[NOTIFY] done | 2026-12-08T08:47:58.110Z | trackingId=SPMXEGI6OP4F21 | destination=Vadodara

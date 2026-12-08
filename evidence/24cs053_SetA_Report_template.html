@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>24cs053_SetA_Report — SwiftParcel</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 2rem auto; color: #1e293b; line-height: 1.5; }
+    h1, h2 { color: #0f2544; border-bottom: 2px solid #f97316; padding-bottom: 0.25rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.5rem; text-align: left; }
+    th { background-color: #0f2544; color: #ffffff; }
+    pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.75rem; overflow-x: auto; font-size: 0.85rem; }
+    .placeholder { border: 2px dashed #f97316; padding: 1.5rem; text-align: center; color: #64748b; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>CHARUSAT — ITUE301 Advanced Web Development Frameworks</h1>
+  <p><strong>Project:</strong> SwiftParcel Courier Booking &amp; Tracking System<br/>
+  <strong>Roll Number:</strong> 24cs053 | <strong>Batch:</strong> A | <strong>Set:</strong> A</p>
+  <p><em>Status: Incomplete — Insert manual Postman, Browser, and MongoDB Atlas screenshots below, then Print &rarr; Save as PDF as <code>24cs053_SetA_Report.pdf</code>.</em></p>
+
+  <h2>Task 1 — React Component Architecture, Routing &amp; State</h2>
+  <p>Implemented <code>ParcelCard</code>, <code>NavBar</code>, <code>ProtectedRoute</code>, <code>AuthContext</code>, <code>LoginPage</code>, <code>BookParcelPage</code>, <code>MyParcelsPage</code>, and <code>AgentPanel</code> with React Router DOM.</p>
+  <div class="placeholder">[Pending Screenshot 1: MyParcelsPage showing ParcelCards, coloured status badges, and filter dropdown]</div>
+
+  <h2>Task 2 — API Consumption, Lazy Loading &amp; Measured Performance</h2>
+  <table>
+    <tr><th>Metric</th><th>Before Lazy Loading</th><th>After Lazy Loading</th></tr>
+    <tr><td>Main JS Bundle</td><td>dist/assets/index-D4LoJd3o.js (177.89 kB | gzip: 57.43 kB)</td><td>dist/assets/index-4nNNmy2l.js (176.62 kB | gzip: 57.45 kB)</td></tr>
+    <tr><td>AgentPanel Chunk</td><td>N/A (bundled in main)</td><td>dist/assets/AgentPanel-B12kW8gN.js (2.61 kB | gzip: 1.13 kB)</td></tr>
+  </table>
+  <div class="placeholder">[Pending Screenshot 4: Vite build output showing AgentPanel chunk]</div>
+  <div class="placeholder">[Pending Screenshot 5: Chrome DevTools Network (Slow 3G) showing AgentPanel chunk loading only on /agent]</div>
+
+  <h2>Task 3 — Express REST API, Middleware Pipeline &amp; JWT Auth</h2>
+  <p>Implemented all 8 REST endpoints with <code>requestLogger</code>, <code>cors</code>, <code>express.json()</code>, <code>authGuard</code>, <code>authorize</code>, <code>validateParcel</code>, <code>notFound</code>, and <code>errorHandler</code>. Reaches Richardson Maturity Model Level 2 (resource URIs, HTTP methods, meaningful status codes, without HATEOAS).</p>
+  <div class="placeholder">[Pending Screenshot 2: Postman POST /api/v1/parcels returning HTTP 201]</div>
+  <div class="placeholder">[Pending Screenshot 3: Postman 400 or 409 error response]</div>
+
+  <h2>Task 4 — MongoDB, Mongoose Schema Design &amp; Business Rules</h2>
+  <p>Configured <code>Customer</code>, <code>Hub</code>, and <code>Parcel</code> models with explicit collection names, timestamps, compound index <code>{ customerId: 1, createdAt: -1 }</code>, server-side charge calculation (2 kg express = ₹135), and atomic conditional updates.</p>
+  <div class="placeholder">[Pending Screenshot 9: MongoDB Atlas / Compass showing a saved Parcel document]</div>
+
+  <h2>Task 5 — Caching, Event-Driven Async Processing &amp; Scaling Analysis</h2>
+  <p><strong>Postman Cache Timing Table:</strong></p>
+  <table>
+    <tr><th>Attempt</th><th>MISS (ms)</th><th>HIT (ms)</th></tr>
+    <tr><td>1</td><td>Pending</td><td>Pending</td></tr>
+    <tr><td>2</td><td>Pending</td><td>Pending</td></tr>
+    <tr><td>3</td><td>Pending</td><td>Pending</td></tr>
+    <tr><td>Average</td><td>Pending</td><td>Pending</td></tr>
+  </table>
+  <p><strong>Automated Terminal Timing Measurements (<code>fetch</code>):</strong> Attempt 1 (151.87 / 17.89 ms), Attempt 2 (61.56 / 6.44 ms), Attempt 3 (74.13 / 3.71 ms), Average (95.85 ms MISS vs 9.35 ms HIT).</p>
+  <div class="placeholder">[Pending Screenshot 6: Postman response headers X-Cache: MISS]</div>
+  <div class="placeholder">[Pending Screenshot 7: Postman response headers X-Cache: HIT]</div>
+  <p><strong>Non-Blocking Notification Console Evidence:</strong></p>
+  <pre>[NOTIFY] start | 2026-12-08T08:47:55.497Z | trackingId=SPMXEGI676EE03 | to=customer@swiftparcel.local
+[POST] [/api/v1/parcels] [201] [188 ms]
+[NOTIFY] done | 2026-12-08T08:47:57.510Z | trackingId=SPMXEGI676EE03 | destination=Surat</pre>
+  <div class="placeholder">[Pending Screenshot 8: Backend console showing POST response before [NOTIFY] done]</div>
+
+  <h2>Conclusion</h2>
+  <p>SwiftParcel satisfies all five ITUE301 practical examination tasks using a clean, modular MERN architecture.</p>
+</body>
+</html>
