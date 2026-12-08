@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 const Hub = require("./models/Hub");
 const Customer = require("./models/Customer");
+const Parcel = require("./models/Parcel");
 
 const SEED_HUBS = [
   {
@@ -114,11 +115,80 @@ const seedAccounts = async () => {
   }
 };
 
+const seedParcels = async () => {
+  const customer = await Customer.findOne({
+    email: "customer@swiftparcel.local",
+  });
+  const ahmedabadHub = await Hub.findOne({ name: "Ahmedabad Hub" });
+  const anandHub = await Hub.findOne({ name: "Anand Hub" });
+
+  if (!customer || !ahmedabadHub || !anandHub) {
+    console.log("Skipping parcel seeding: required customer or hubs missing.");
+    return;
+  }
+
+  const sampleParcels = [
+    {
+      trackingId: "SPSEED1001",
+      customerId: customer._id,
+      originHubId: ahmedabadHub._id,
+      destinationCity: "Surat",
+      weightKg: 2,
+      serviceType: "express",
+      charge: 135,
+      status: "booked",
+    },
+    {
+      trackingId: "SPSEED1002",
+      customerId: customer._id,
+      originHubId: anandHub._id,
+      destinationCity: "Rajkot",
+      weightKg: 5,
+      serviceType: "standard",
+      charge: 150,
+      status: "in-transit",
+    },
+    {
+      trackingId: "SPSEED1003",
+      customerId: customer._id,
+      originHubId: ahmedabadHub._id,
+      destinationCity: "Mumbai",
+      weightKg: 3.5,
+      serviceType: "express",
+      charge: 180,
+      status: "out-for-delivery",
+    },
+    {
+      trackingId: "SPSEED1004",
+      customerId: customer._id,
+      originHubId: anandHub._id,
+      destinationCity: "Pune",
+      weightKg: 1.5,
+      serviceType: "standard",
+      charge: 80,
+      status: "delivered",
+    },
+  ];
+
+  for (const parcelData of sampleParcels) {
+    const existing = await Parcel.findOne({
+      trackingId: parcelData.trackingId,
+    });
+    if (!existing) {
+      await Parcel.create(parcelData);
+      console.log(`Seeded parcel: ${parcelData.trackingId} (${parcelData.status})`);
+    } else {
+      console.log(`Parcel already exists: ${parcelData.trackingId}`);
+    }
+  }
+};
+
 const runSeed = async () => {
   try {
     await connectDB();
     await seedHubs();
     await seedAccounts();
+    await seedParcels();
     console.log("Seeding completed.");
   } catch (err) {
     console.error("Seeding failed:", err.message);
