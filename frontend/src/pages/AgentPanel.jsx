@@ -30,18 +30,26 @@ const AgentPanel = () => {
 
   useEffect(() => {
     const loadData = async () => {
-      try {
-        const [hubList, parcelList] = await Promise.all([
-          fetchHubs(),
-          fetchAllParcels(token),
-        ]);
-        setHubs(hubList);
-        setParcels(parcelList);
-      } catch (err) {
-        if (err.status === 401) {
+      const [hubRes, parcelRes] = await Promise.allSettled([
+        fetchHubs(),
+        fetchAllParcels(token),
+      ]);
+
+      if (hubRes.status === "fulfilled") {
+        setHubs(hubRes.value);
+      }
+      if (parcelRes.status === "fulfilled") {
+        setParcels(parcelRes.value);
+      } else {
+        const err = parcelRes.reason;
+        if (err?.status === 401) {
           logout();
           navigate("/", { replace: true });
+          return;
         }
+        setError(
+          err?.message || "Failed to load parcels. Make sure backend is restarted."
+        );
       }
     };
     loadData();
