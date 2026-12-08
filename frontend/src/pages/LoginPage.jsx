@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { loginUser, registerUser } from "../services/api";
 
 const LoginPage = () => {
   const { token, role, login } = useAuth();
@@ -38,11 +39,26 @@ const LoginPage = () => {
 
     setLoading(true);
     try {
-      // Backend API integration will be connected in services/api.js
       if (isRegister) {
-        setSuccessMsg("Registration form ready for API integration.");
+        await registerUser({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+          phone: phone.trim() || undefined,
+        });
+        setSuccessMsg("Registration successful! You can now log in.");
+        setIsRegister(false);
+        setPassword("");
       } else {
-        login("placeholder-token", { name: "Demo", email, role: "customer" });
+        const data = await loginUser({
+          email: email.trim(),
+          password,
+        });
+        login(data.token, data.customer);
+        navigate(
+          data.customer.role === "agent" ? "/agent" : "/my-parcels",
+          { replace: true }
+        );
       }
     } catch (err) {
       setError(err.message || "Authentication failed.");
@@ -122,11 +138,7 @@ const LoginPage = () => {
           style={{ width: "100%", marginTop: "0.5rem" }}
           disabled={loading}
         >
-          {loading
-            ? "Please wait..."
-            : isRegister
-            ? "Register"
-            : "Login"}
+          {loading ? "Please wait..." : isRegister ? "Register" : "Login"}
         </button>
       </form>
 

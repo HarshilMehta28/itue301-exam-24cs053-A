@@ -1,7 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { bookParcel, fetchHubs } from "../services/api";
 
 const BookParcelPage = () => {
-  const [hubs] = useState([]);
+  const { token, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const [hubs, setHubs] = useState([]);
+  const [hubsLoading, setHubsLoading] = useState(true);
   const [originHubId, setOriginHubId] = useState("");
   const [destinationCity, setDestinationCity] = useState("");
   const [weightKg, setWeightKg] = useState("1");
@@ -9,6 +16,30 @@ const BookParcelPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    const loadHubs = async () => {
+      try {
+        const data = await fetchHubs();
+        if (active) {
+          setHubs(data);
+        }
+      } catch (err) {
+        if (active) {
+          setError(err.message || "Failed to load hubs.");
+        }
+      } finally {
+        if (active) {
+          setHubsLoading(false);
+        }
+      }
+    };
+    loadHubs();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Derived state: calculate estimated charge directly during rendering
   const parsedWeight = Number(weightKg);
@@ -44,8 +75,26 @@ const BookParcelPage = () => {
 
     setLoading(true);
     try {
-      setSuccessMessage("Parcel booking ready for API integration.");
+      const created = await bookParcel(
+        {
+          originHubId,
+          destinationCity: destinationCity.trim(),
+          weightKg: parsedWeight,
+          serviceType,
+        },
+        token
+      );
+      setSuccessMessage(
+        `Parcel booked successfully! Tracking ID: ${created.trackingId} (Charge: ₹${created.charge})`
+      );
+      setDestinationCity("");
+      setWeightKg("1");
     } catch (err) {
+      if (err.status === 401) {
+        logout();
+        navigate("/", { replace: true });
+        return;
+      }
       setError(err.message || "Failed to book parcel.");
     } finally {
       setLoading(false);
@@ -71,9 +120,12 @@ const BookParcelPage = () => {
             className="form-control"
             value={originHubId}
             onChange={(e) => setOriginHubId(e.target.value)}
+            disabled={hubsLoading}
             required
           >
-            <option value="">-- Select Origin Hub --</option>
+            <option value="">
+              {hubsLoading ? "Loading hubs..." : "-- Select Origin Hub --"}
+            </option>
             {hubs.map((hub) => (
               <option
                 key={hub._id}
@@ -136,7 +188,7 @@ const BookParcelPage = () => {
           type="submit"
           className="btn btn-primary"
           style={{ width: "100%" }}
-          disabled={loading}
+          disabled={loading || hubsLoading}
         >
           {loading ? "Booking Parcel..." : "Book Parcel"}
         </button>
