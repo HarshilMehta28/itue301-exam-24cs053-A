@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
+const registerNotificationListener = require("./listeners/notificationListener");
 const requestLogger = require("./middleware/requestLogger");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
@@ -25,6 +26,7 @@ app.use(
       "http://127.0.0.1:4173",
     ],
     credentials: true,
+    exposedHeaders: ["X-Cache"],
   })
 );
 
@@ -47,6 +49,7 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
+    registerNotificationListener();
     app.listen(PORT, () => {
       console.log(`SwiftParcel backend running on port ${PORT}`);
     });

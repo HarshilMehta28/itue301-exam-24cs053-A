@@ -1,7 +1,9 @@
 const crypto = require("crypto");
 const express = require("express");
+const Customer = require("../models/Customer");
 const Hub = require("../models/Hub");
 const Parcel = require("../models/Parcel");
+const parcelEvents = require("../events/parcelEvents");
 const authGuard = require("../middleware/authGuard");
 const authorize = require("../middleware/authorize");
 const validateParcel = require("../middleware/validateParcel");
@@ -54,6 +56,14 @@ router.post(
         serviceType,
         charge,
         status: "booked",
+      });
+
+      const customer = await Customer.findById(req.user.id).select("email");
+
+      parcelEvents.emit("parcel-booked", {
+        trackingId: parcel.trackingId,
+        destinationCity: parcel.destinationCity,
+        email: customer ? customer.email : "",
       });
 
       return res.status(201).json({
