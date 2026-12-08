@@ -92,6 +92,13 @@ const seedAccounts = async () => {
       role: "agent",
       envVar: "SEED_AGENT_PASSWORD",
     },
+    {
+      name: "System Admin",
+      email: "admin@swiftparcel.local",
+      phone: "9876543213",
+      role: "admin",
+      envVar: "SEED_ADMIN_PASSWORD",
+    },
   ];
 
   for (const acc of accounts) {
